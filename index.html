@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=4.0, user-scalable=yes" />
+  <title>Nuestro Aniversario — Ivanna y Heber</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #efe7de;
+      --red-main: #a8101c;
+      --red-dark: #75070e;
+      --burgundy: #54060c;
+      --brown-dark: #431817;
+      --green-dark: #0f3d1e;
+      --green-stripe: #0a2e16;
+      --cream: #f8f1e7;
+      --gold: #d4a644;
+      --gold-light: #f0cf73;
+      --text-dark: #3a2323;
+      --spotify-dark: #191414;
+      --spotify-green: #1db954;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-app);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 12px 20px;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    .top-bar {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .top-actions {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      background: #fff;
+      color: var(--text-dark);
+      border: 1px solid rgba(58, 35, 35, 0.15);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      transition: transform 0.12s, background 0.2s;
+    }
+    .tool-btn:active { transform: scale(0.96); }
+
+    .hint {
+      font-size: 12px;
+      color: #6b5850;
+      text-align: center;
+      background: rgba(255,255,255,0.65);
+      padding: 7px 14px;
+      border-radius: 999px;
+      max-width: 100%;
+    }
+
+    .book-viewport {
+      width: 100%;
+      max-width: 860px;
+      height: 620px;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      padding: 12px;
+      position: relative;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+
+    .zoom-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      transition: transform 0.15s ease-out;
+      flex-shrink: 0;
+    }
+
+    .spread {
+      display: none;
+      align-items: stretch;
+      justify-content: center;
+      gap: 0;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .spread.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0.3; }
+      to { opacity: 1; }
+    }
+
+    .spread.two-page .page.left {
+      border-radius: 14px 3px 3px 14px;
+      box-shadow: -6px 14px 30px rgba(35, 8, 8, 0.24), inset -20px 0 26px -14px rgba(0,0,0,0.34);
+    }
+    .spread.two-page .page.right {
+      border-radius: 3px 14px 14px 3px;
+      box-shadow: 6px 14px 30px rgba(35, 8, 8, 0.24), inset 20px 0 26px -14px rgba(0,0,0,0.34);
+    }
+    .spread.single-page .page {
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(35, 8, 8, 0.28), inset 0 0 0 1px rgba(255,255,255,0.14);
+    }
+
+    .page {
+      width: 390px;
+      min-width: 390px;
+      height: 575px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 18px;
+    }
+
+    .page-num {
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 10px;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .bg-red-stripes {
+      background: repeating-linear-gradient(90deg, #a8101c 0px, #a8101c 18px, #960c17 18px, #960c17 36px);
+      color: var(--cream);
+    }
+    .bg-green-stripes {
+      background: repeating-linear-gradient(90deg, var(--green-dark) 0px, var(--green-dark) 18px, var(--green-stripe) 18px, var(--green-stripe) 36px);
+      color: var(--cream);
+    }
+    .bg-green-solid {
+      background: radial-gradient(circle at center, #145228 0%, #092c15 100%);
+      color: var(--cream);
+    }
+    .bg-burgundy {
+      background: radial-gradient(circle at top, #720c14 0%, #4d040a 100%);
+      color: var(--cream);
+    }
+    .bg-solid-red {
+      background: radial-gradient(circle at center, #b2121f 0%, #830912 100%);
+      color: var(--cream);
+    }
+    .bg-brown {
+      background: radial-gradient(circle at center, #52201e 0%, #361211 100%);
+      color: var(--cream);
+    }
+    .bg-cream {
+      background: #fbf8f3;
+      color: var(--text-dark);
+    }
+    .bg-tri-stripes {
+      background: repeating-linear-gradient(
+        90deg,
+        #8f1119 0px, #8f1119 20px,
+        #f5efe6 20px, #f5efe6 36px,
+        #0f3d1e 36px, #0f3d1e 56px,
+        #f5efe6 56px, #f5efe6 72px
+      );
+      color: var(--text-dark);
+    }
+
+    .script { font-family: 'Great Vibes', cursive; font-weight: 400; }
+    .serif { font-family: 'Playfair Display', serif; }
+
+    /* Contenedores de fotos usando <img> real para GitHub Pages */
+    .photo-slot {
+      background: rgba(215, 205, 198, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #5c4b44;
+      font-size: 11px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: filter 0.2s;
+      border: 1.5px dashed rgba(120, 95, 85, 0.55);
+    }
+    .photo-slot:hover { filter: brightness(0.95); }
+    .photo-slot img.slot-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-slot.has-image { border-style: solid; }
+    .photo-slot.has-image .slot-label,
+    .photo-slot.has-image .cam-icon { display: none; }
+    .cam-icon { font-size: 16px; margin-bottom: 2px; opacity: 0.78; pointer-events: none; }
+    .slot-label { padding: 0 4px; line-height: 1.2; pointer-events: none; font-weight: 500; }
+
+    .star {
+      color: var(--gold-light);
+      font-size: 20px;
+      position: absolute;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      pointer-events: none;
+    }
+
+    .bow {
+      position: relative;
+      width: 58px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bow::before, .bow::after {
+      content: '';
+      position: absolute;
+      width: 28px;
+      height: 22px;
+      background: #c81523;
+      border-radius: 50% 50% 45% 45%;
+      box-shadow: inset 0 -3px 5px rgba(0,0,0,0.25);
+    }
+    .bow::before { left: 2px; transform: rotate(-18deg); }
+    .bow::after { right: 2px; transform: rotate(18deg); }
+    .bow-knot {
+      width: 12px;
+      height: 12px;
+      background: var(--gold-light);
+      border-radius: 50%;
+      z-index: 2;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    }
+
+    .heart-frame {
+      width: 255px;
+      height: 225px;
+      margin: 0 auto;
+      clip-path: path('M127.5 213 C127.5 213 13 142 13 68 C13 26 47 5 83 5 C106 5 120.5 18 127.5 32 C134.5 18 149 5 172 5 C208 5 242 26 242 68 C242 142 127.5 213 127.5 213 Z');
+      background: var(--cream);
+      border: none;
+    }
+
+    .star-frame {
+      width: 170px;
+      height: 160px;
+      margin: 6px auto;
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      background: #d9d0c8;
+      padding-top: 18px;
+      border: none;
+    }
+
+    .letter-card {
+      background: var(--cream);
+      color: var(--text-dark);
+      border-radius: 10px;
+      padding: 14px 13px;
+      text-align: center;
+      margin-top: 10px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    .scallop-card {
+      background: #fffdfb;
+      color: var(--text-dark);
+      border-radius: 8px;
+      padding: 18px 16px;
+      margin: auto;
+      width: 100%;
+      min-height: 490px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 6px dotted var(--red-dark);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .tape {
+      width: 44px;
+      height: 15px;
+      background: rgba(235, 224, 195, 0.85);
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+    .p5-polaroid {
+      background: #fff;
+      padding: 8px 8px 24px;
+      border-radius: 4px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+      position: relative;
+    }
+
+    .camera-body {
+      width: 100%;
+      height: 220px;
+      background: linear-gradient(145deg, #d7d7d7, #b2b2b2);
+      border-radius: 20px;
+      padding: 13px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.45), inset 0 2px 3px rgba(255,255,255,0.8);
+      position: relative;
+      margin-top: 90px;
+    }
+    .camera-screen { flex: 1; height: 100%; border-radius: 10px; border: 4px solid #2b2b2b; position: relative; }
+    .date-stamp {
+      position: absolute; bottom: 8px; right: 10px; color: #f3b549;
+      font-family: monospace; font-size: 13px; font-weight: bold;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.8); pointer-events: none; z-index: 2;
+    }
+    .camera-controls { width: 52px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .cam-btn {
+      width: 42px; height: 42px; border-radius: 50%; background: #c8c8c8;
+      border: 2px solid #888; display: flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 700; color: #333;
+    }
+
+    .checklist { list-style: none; margin: 12px 0; text-align: left; }
+    .checklist li {
+      display: flex; align-items: center; gap: 10px; padding: 5px 0;
+      font-size: 11.5px; color: #4a3a35; cursor: pointer;
+    }
+    .checklist input { accent-color: var(--red-main); width: 14px; height: 14px; cursor: pointer; }
+    .checklist li.done span { text-decoration: line-through; opacity: 0.55; }
+
+    .gold-frame {
+      border: 7px solid var(--gold);
+      border-radius: 14px;
+      box-shadow: 0 0 0 2px #8d681c, 0 12px 28px rgba(0,0,0,0.45);
+      flex: 1;
+      margin: 12px 0;
+    }
+
+    .coupons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+      flex: 1;
+    }
+    .coupon {
+      border-radius: 8px;
+      padding: 7px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 700;
+      color: #462d2d;
+      cursor: pointer;
+      border: 2px dashed rgba(90, 40, 40, 0.35);
+      transition: transform 0.15s, opacity 0.2s;
+      position: relative;
+      user-select: none;
+    }
+    .coupon:active { transform: scale(0.95); }
+    .coupon.redeemed { opacity: 0.45; filter: grayscale(0.5); }
+    .coupon.redeemed::after {
+      content: 'CANJEADO';
+      position: absolute;
+      background: var(--red-main);
+      color: #fff;
+      font-size: 8px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      transform: rotate(-12deg);
+      font-weight: 700;
+    }
+    .c-cream { background: #fbf4ea; }
+    .c-pink { background: #f7dce0; }
+    .c-mint { background: #dceee2; }
+
+    /* Estilo Spotify para Página 15 */
+    .spotify-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 6px 0 10px;
+    }
+    .spotify-track {
+      background: var(--spotify-dark);
+      color: #fff;
+      border-radius: 10px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    }
+    .sp-play-btn {
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      border-radius: 50%;
+      border: none;
+      background: var(--spotify-green);
+      color: #000;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .sp-play-btn:active { transform: scale(0.92); }
+    .sp-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .sp-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .sp-title {
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sp-time {
+      font-size: 9px;
+      color: #b3b3b3;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .sp-file {
+      font-size: 8.5px;
+      color: #1db954;
+      opacity: 0.9;
+    }
+    .sp-progress {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: #4d4d4d;
+      outline: none;
+      cursor: pointer;
+    }
+    .sp-progress::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--spotify-green);
+      cursor: pointer;
+    }
+
+    .vinyl-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: auto; margin-bottom: 12px; }
+    .vinyl {
+      width: 96px; height: 96px; border-radius: 50%;
+      background: repeating-radial-gradient(#141414 0, #141414 3px, #252525 4px, #141414 5px);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+    }
+    .vinyl.spinning {
+      animation: spin 4s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-center { width: 30px; height: 30px; border-radius: 50%; background: var(--red-main); border: 2px solid var(--cream); }
+
+    /* Reproductor de audio en Página 18 */
+    .voice-player {
+      background: #fff;
+      border: 1.5px solid rgba(168, 16, 28, 0.25);
+      border-radius: 14px;
+      padding: 8px 11px;
+      margin: 8px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      text-align: left;
+    }
+    .voice-play-btn {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--red-main);
+      color: #fff;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .voice-play-btn:active { transform: scale(0.92); }
+    .voice-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .voice-top { display: flex; justify-content: space-between; align-items: center; font-size: 9.5px; color: var(--red-dark); font-weight: 700; }
+    .voice-progress {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: #e5d8d0;
+      outline: none;
+      cursor: pointer;
+    }
+    .voice-progress::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red-main);
+      cursor: pointer;
+    }
+
+    .wish-pill {
+      background: var(--green-dark);
+      color: var(--cream);
+      padding: 13px 15px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-bottom: 11px;
+      text-align: left;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; flex: 1; margin: 12px 0; }
+    .grid-6 .photo-slot { border-radius: 10px; }
+
+    .gold-circle {
+      width: 210px; height: 210px; border-radius: 50%;
+      border: 8px solid var(--gold); margin: 14px auto 0;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.35);
+    }
+
+    .tree-row { display: flex; justify-content: center; gap: 7px; margin-bottom: 9px; }
+    .polaroid {
+      background: #fff; padding: 4px 4px 11px; border-radius: 4px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.35); width: 68px; height: 86px;
+    }
+    .polaroid .photo-slot { width: 100%; height: 100%; font-size: 8.5px; border: none; }
+
+    .gold-quote-box {
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 16px 14px;
+      margin: auto;
+      text-align: center;
+      color: var(--cream);
+      box-shadow: 0 0 0 6px rgba(212, 166, 68, 0.15);
+    }
+
+    .ribbon-h {
+      position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+      height: 30px; background: linear-gradient(180deg, #d81b2a, #9e0b16);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .nav-bar {
+      margin-top: 10px;
+      background: #fff;
+      border-radius: 999px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.09);
+      max-width: 440px;
+      width: 100%;
+      justify-content: space-between;
+    }
+    .nav-btn {
+      border: none; padding: 10px 16px; border-radius: 999px;
+      font-family: inherit; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: transform 0.12s;
+    }
+    .nav-btn:active { transform: scale(0.95); }
+    .btn-prev { background: #f2ece6; color: #5b4b45; }
+    .btn-next { background: var(--red-main); color: #fff; }
+    .page-indicator { font-size: 13px; font-weight: 600; color: var(--text-dark); text-align: center; }
+
+    @media (max-width: 600px) {
+      .book-viewport { height: 430px; padding: 8px; }
+      .page { width: 220px; min-width: 220px; height: 330px; padding: 10px 9px; }
+      .script { font-size: 24px !important; }
+      .heart-frame { width: 140px; height: 124px; clip-path: path('M70 117 C70 117 7 78 7 37 C7 14 26 3 46 3 C58 3 66 10 70 18 C74 10 82 3 94 3 C114 3 133 14 133 37 C133 78 70 117 70 117 Z'); }
+      .star-frame { width: 92px; height: 86px; padding-top: 10px; }
+      .letter-card { padding: 7px 6px; margin-top: 4px; }
+      .scallop-card { min-height: 298px; padding: 8px 7px; border-width: 4px; }
+      .camera-body { height: 125px; margin-top: 55px; padding: 7px; border-radius: 12px; }
+      .camera-controls { width: 32px; gap: 4px; }
+      .cam-btn { width: 26px; height: 26px; font-size: 6.5px; }
+      .checklist { margin: 6px 0; }
+      .checklist li { font-size: 7.5px; padding: 2px 0; gap: 5px; }
+      .checklist input { width: 9px; height: 9px; }
+      .coupons-grid { gap: 4px; margin: 7px 0; }
+      .coupon { font-size: 6px; padding: 3px 2px; border-width: 1.5px; }
+      .spotify-list { gap: 3px; margin: 3px 0 5px; }
+      .spotify-track { padding: 3px 5px; border-radius: 6px; gap: 5px; }
+      .sp-play-btn { width: 19px; height: 19px; min-width: 19px; font-size: 8px; }
+      .sp-title { font-size: 7.5px; }
+      .sp-time { font-size: 6.5px; }
+      .sp-file { font-size: 6px; }
+      .vinyl { width: 48px; height: 48px; }
+      .vinyl-center { width: 16px; height: 16px; }
+      .vinyl-row { margin-top: auto; margin-bottom: 6px; gap: 8px; }
+      .vinyl-row .photo-slot { width: 48px !important; height: 48px !important; }
+      .voice-player { padding: 4px 6px; gap: 5px; margin: 4px 0 6px; border-radius: 8px; }
+      .voice-play-btn { width: 20px; height: 20px; min-width: 20px; font-size: 8px; }
+      .voice-top { font-size: 6.5px; }
+      .wish-pill { padding: 6px 8px; font-size: 7.5px; margin-bottom: 5px; border-radius: 6px; }
+      .grid-6 { gap: 4px; margin: 6px 0; }
+      .gold-circle { width: 112px; height: 112px; border-width: 4px; margin-top: 8px; }
+      .polaroid { width: 38px; height: 48px; padding: 2px 2px 6px; }
+      .tree-row { gap: 4px; margin-bottom: 4px; }
+      .gold-quote-box { padding: 9px 7px; }
+      .photo-slot { font-size: 6.5px; }
+      .cam-icon { font-size: 9px; margin-bottom: 1px; }
+      .page-num { font-size: 7px; bottom: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="top-actions">
+      <button class="tool-btn" onclick="resetZoom()">Centrar lomo</button>
+    </div>
+    <div class="hint">
+      Desliza para recorrer ambas hojas · Pellizca o usa + / − para alejar y ver ambas
+    </div>
+  </div>
+
+  <div class="book-viewport" id="viewport">
+    <div class="zoom-stage" id="zoomStage">
+
+      <!-- Hoja 1: Portada -->
+      <div class="spread single-page active" data-label="Portada">
+        <section class="page bg-red-stripes">
+          <span class="star" style="top: 42%; left: 16px;">&#9733;</span>
+          <span class="star" style="top: 58%; right: 20px;">&#9733;</span>
+          <h1 class="script" style="color: var(--cream); font-size: 48px; text-align: center; margin-top: 20px;">Nuestro</h1>
+          <div style="display:flex; justify-content:center; margin: 6px 0 -18px; z-index: 3;">
+            <div class="bow"><div class="bow-knot"></div></div>
+          </div>
+          <div class="photo-slot heart-frame" onclick="pickImage(this)">
+            <img class="slot-img" src="5_20261225_211651_00..." alt="Portada" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="slot-label">5_20261225_211651_00...</span>
+          </div>
+          <h2 class="script" style="color: var(--cream); font-size: 48px; text-align: center; margin-top: 8px;">Aniversario</h2>
+          <p style="color: var(--cream); font-size: 10px; text-align: center; margin-top: 6px; opacity: 0.92;">
+            Navidad 2026 hecho con mucho amor de Ivanna para Heber
+          </p>
+        </section>
+      </div>
+
+      <!-- Hoja 2: Págs. 2 - 3 -->
+      <div class="spread two-page" data-label="Págs. 2 – 3">
+        <section class="page left bg-green-solid">
+          <div style="margin: auto; text-align: center; padding: 0 8px;">
+            <div style="display:flex; justify-content:center; margin-bottom: 14px;">
+              <div class="bow"><div class="bow-knot"></div></div>
+            </div>
+            <h2 class="script" style="font-size: 48px; margin-bottom: 14px;">My love</h2>
+            <p class="serif" style="font-style: italic; font-size: 12px; line-height: 1.65; opacity: 0.95;">
+              Escribo esta cartita para ti para que sepas lo mucho que te amo, también para recordarte lo mucho que me importas y para agradecerte por todo lo que has hecho por mí.
+            </p>
+            <p style="font-size: 11px; margin-top: 18px;">Feliz Navidad y Aniversario</p>
+            <p class="serif" style="font-size: 17px; font-weight: 700; margin: 3px 0;">Amorcito</p>
+            <p style="font-size: 10.5px; opacity: 0.88;">Con amor Ivanna</p>
+          </div>
+          <div class="page-num">2</div>
+        </section>
+
+        <section class="page right bg-green-stripes">
+          <div class="photo-slot" style="height: 240px; border-radius: 10px;" onclick="pickImage(this)">
+            <img class="slot-img" src="foto-pag3.jpg" alt="Página 3" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="cam-icon">&#128247;</span>
+            <span class="slot-label">foto-pag3.jpg</span>
+          </div>
+          <div style="display:flex; justify-content:center; margin: -14px 0 6px; z-index: 3;">
+            <div class="bow"><div class="bow-knot"></div></div>
+          </div>
+          <div class="letter-card">
+            <div style="font-size: 9.5px; letter-spacing: 1px; font-weight: 700; color: var(--red-dark);">UNA CARTA PARA MI PERSONA FAVORITA</div>
+            <div class="script" style="font-size: 24px; color: var(--red-main); margin: 3px 0 6px;">Cuando me enamoré de ti</div>
+            <p style="font-size: 10.5px; line-height: 1.55; color: #4d3b37;">
+              Alguna vez me dijeron que, cuando conociera a la persona correcta, me daría cuenta de inmediato que prácticamente al verla lo sentiría. Justo es lo que me sucedió contigo esa calma, pasión y deseo.
+            </p>
+          </div>
+          <div class="page-num">3</div>
+        </section>
+      </div>
+
+      <!-- Hoja 3: Págs. 4 - 5 -->
+      <div class="spread two-page" data-label="Págs. 4 – 5">
+        <section class="page left bg-burgundy">
+          <div class="scallop-card">
+            <h2 class="script" style="color: var(--red-dark); font-size: 36px; line-height: 1.05;">Nuestra pequeña<br>historia de amor</h2>
+            <p class="serif" style="font-style: italic; font-weight: 600; margin: 8px 0 6px; color: #442b2b; font-size: 11px;">Había una vez</p>
+            <p style="font-size: 9.5px; line-height: 1.48; color: #544040;">
+              un niño que llevaba tiempo viendo a una niña, y no sabía si hablarle o no.<br><br>
+              Hasta que un día, justo el 25 de diciembre, en plena Navidad, se animó. Le mandó un mensaje por Insta sin esperar mucho.<br><br>
+              Y ella le contestó.<br><br>
+              Ese día empezaron a hablar sin darse cuenta de que ese mensajito iba a cambiar todo. Lo que empezó como un "hola" en Navidad, se convirtió en pláticas de todos los días, en risas, en confianza y en algo bien bonito.<br><br>
+              Y así, sin buscarlo, en el día en que todo el mundo celebra el amor, empezó la historia de ellos dos.
+            </p>
+          </div>
+          <div class="page-num">4</div>
+        </section>
+
+        <section class="page right bg-burgundy">
+          <div style="display:flex; gap:10px; margin-top: 18px;">
+            <div class="p5-polaroid" style="flex:1; height: 205px;">
+              <div class="tape"></div>
+              <div class="photo-slot" style="height:100%;" onclick="pickImage(this)">
+                <img class="slot-img" src="Foto-4.pdf_20261225_21..." alt="Página 5 - 1" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="cam-icon">&#128247;</span><span class="slot-label">Foto-4.pdf_20261225_21...</span>
+              </div>
+            </div>
+            <div class="p5-polaroid" style="flex:1; height: 205px;">
+              <div class="tape"></div>
+              <div class="photo-slot" style="height:100%;" onclick="pickImage(this)">
+                <img class="slot-img" src="4_20261225_211651_00..." alt="Página 5 - 2" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="cam-icon">&#128247;</span><span class="slot-label">4_20261225_211651_00...</span>
+              </div>
+            </div>
+          </div>
+          <div class="p5-polaroid" style="margin-top: 20px; height: 225px;">
+            <div class="tape"></div>
+            <div class="photo-slot" style="height:100%;" onclick="pickImage(this)">
+              <img class="slot-img" src="Foto-5.pdf_20261225_21..." alt="Página 5 - 3" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="cam-icon">&#128247;</span><span class="slot-label">Foto-5.pdf_20261225_21...</span>
+            </div>
+          </div>
+          <div class="page-num">5</div>
+        </section>
+      </div>
+
+      <!-- Hoja 4: Págs. 6 - 7 -->
+      <div class="spread two-page" data-label="Págs. 6 – 7">
+        <section class="page left bg-burgundy">
+          <div style="margin: auto; width: 100%; text-align: center;">
+            <div class="photo-slot heart-frame" onclick="pickImage(this)">
+              <img class="slot-img" src="Foto-5.pdf_20261225_21..." alt="Página 6" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="slot-label">Foto-5.pdf_20261225_21...</span>
+            </div>
+            <h2 class="script" style="color: var(--cream); font-size: 38px; margin-top: 18px; line-height: 1.1;">Mi foto favorita<br>de los dos</h2>
+          </div>
+          <div class="page-num">6</div>
+        </section>
+
+        <section class="page right bg-burgundy">
+          <div style="margin: auto; text-align: center; padding: 0 8px;">
+            <h2 class="script" style="font-size: 36px; line-height: 1.1; margin-bottom: 14px;">Una foto que vale<br>mil sentimientos.</h2>
+            <p style="font-size: 10.5px; line-height: 1.65; opacity: 0.94;">
+              Esta foto me recuerda lo afortunada que soy de tenerte.<br>
+              Amo que nos tengamos tanta confianza.<br>
+              Amo que podamos ser nosotros mismos estando juntos, sin pena, sin fingir.<br>
+              Amo que seamos tan unidos.<br>
+              Amo que nos riamos de todo, hasta de lo más tonto.<br>
+              Amo que seamos tal para cual, con las mismas ocurrencias, con la misma locura.
+            </p>
+            <p class="script" style="font-size: 26px; margin-top: 18px; line-height: 1.2;">
+              Una foto. Un millón de recuerdos.<br>Mi persona favorita.
+            </p>
+          </div>
+          <div class="page-num">7</div>
+        </section>
+      </div>
+
+      <!-- Hoja 5: Págs. 8 - 9 -->
+      <div class="spread two-page" data-label="Págs. 8 – 9">
+        <section class="page left bg-green-solid">
+          <h2 class="script" style="font-size: 34px; text-align: center; margin-top: 2px;">Lo que más amo de ti</h2>
+          <div class="photo-slot star-frame" onclick="pickImage(this)">
+            <img class="slot-img" src="Foto-10.pdf_20261225_2..." alt="Página 8" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="slot-label" style="font-size: 8.5px;">Foto-10.pdf_20261225_2...</span>
+          </div>
+          <div style="text-align: center; font-size: 9.8px; line-height: 1.6; margin-top: 2px;">
+            Tu sonrisa · Tu cabello · Tus ojos<br>
+            La forma en que me miras y como me haces reír,<br>
+            tus ataques de amor como un bebé cito,<br>
+            Como haces los días tan especiales,<br>
+            como me escuchas,<br>
+            tu cariño y tu paciencia conmigo porque soy bien enojona y chillona,<br>
+            Simplemente que seas tú
+          </div>
+          <p class="script" style="font-size: 24px; text-align: center; margin-top: auto; margin-bottom: 10px;">Y podía escribir cien más</p>
+          <div class="page-num">8</div>
+        </section>
+
+        <section class="page right bg-green-stripes">
+          <div class="camera-body">
+            <div class="photo-slot camera-screen" onclick="pickImage(this)">
+              <img class="slot-img" src="foto-pag9.jpg" alt="Página 9" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+              <span class="cam-icon">&#128247;</span>
+              <span class="slot-label">foto-pag9.jpg</span>
+              <span class="date-stamp">25.12.26</span>
+            </div>
+            <div class="camera-controls">
+              <div style="font-size: 9px; font-weight: 700; color: #333;">Canon</div>
+              <div class="cam-btn">MENU</div>
+              <div style="font-size: 12px; color: #555;">&#8226;&#8226;&#8226;</div>
+            </div>
+          </div>
+          <p style="font-size: 10px; letter-spacing: 1.5px; text-align: center; margin-top: 22px;">
+            Recuerdos capturados
+          </p>
+          <div class="page-num">9</div>
+        </section>
+      </div>
+
+      <!-- Hoja 6: Págs. 10 - 11 -->
+      <div class="spread two-page" data-label="Págs. 10 – 11">
+        <section class="page left bg-cream">
+          <h2 class="serif" style="color: var(--red-dark); font-size: 17px; text-align: center; margin-top: 4px;">NUESTRA LISTA NAVIDEÑA</h2>
+          <p style="font-size: 9.5px; color: #6e5a54; text-align: center; margin-top: 2px;">Cosas que queremos hacer juntos esta Navidad</p>
+          <ul class="checklist">
+            <li onclick="toggleCheck(event, this)"><input type="checkbox"><span>Ver películas navideñas toda la noche</span></li>
+            <li onclick="toggleCheck(event, this)"><input type="checkbox"><span>Usar pijamas combinadas de Navidad</span></li>
+            <li onclick="toggleCheck(event, this)"><input type="checkbox"><span>Intercambiar cartas escritas a mano</span></li>
+            <li onclick="toggleCheck(event, this)"><input type="checkbox"><span>Tomarnos fotos bonitas de Navidad</span></li>
+            <li onclick="toggleCheck(event, this)"><input type="checkbox"><span>Decorar galletas navideñas</span></li>
+            <li onclick="toggleCheck(event, this)"><input type="checkbox"><span>Salir a ver las luces navideñas</span></li>
+            <li onclick="toggleCheck(event, this)"><input type="checkbox"><span>Noche de chocolate caliente</span></li>
+            <li onclick="toggleCheck(event, this)"><input type="checkbox"><span>Dar un pequeño regalo sorpresa</span></li>
+            <li onclick="toggleCheck(event, this)"><input type="checkbox"><span>Armar una playlist navideña juntos</span></li>
+            <li onclick="toggleCheck(event, this)"><input type="checkbox"><span>Un beso bajo el muérdago</span></li>
+          </ul>
+          <p class="script" style="color: var(--red-main); font-size: 24px; text-align: center; margin-top: auto; margin-bottom: 12px;">
+            Lo mejor de cada plan es vivirlo contigo.
+          </p>
+          <div class="page-num">10</div>
+        </section>
+
+        <section class="page right bg-solid-red">
+          <div style="margin: auto; text-align: center; padding: 0 8px;">
+            <h2 class="serif" style="font-size: 20px; letter-spacing: 1px; font-weight: 700;">NOCHE DE PELÍCULAS</h2>
+            <p style="font-size: 9.5px; letter-spacing: 1px; margin: 10px 0 16px; opacity: 0.9;">PARA VER CONTIGO:</p>
+            <div style="font-size: 11px; line-height: 2.1; font-weight: 500;">
+              &#8226; el intercambio navideño<br>
+              &#8226; rivales en la nieve<br>
+              &#8226; a todos los chicos que me enamoré<br>
+              &#8226; terminar de ver maxton hall
+            </div>
+            <p class="serif" style="font-style: italic; font-size: 10.5px; margin: 20px 0 12px; opacity: 0.9;">
+              Chocolate caliente, cobijas suaves, luces y tú a mi lado.
+            </p>
+            <p class="script" style="font-size: 27px; line-height: 1.2;">Sin importar cuál veamos, siempre eres mi parte favorita.</p>
+          </div>
+          <div class="page-num">11</div>
+        </section>
+      </div>
+
+      <!-- Hoja 7: Págs. 12 - 13 -->
+      <div class="spread two-page" data-label="Págs. 12 – 13">
+        <section class="page left bg-brown">
+          <h2 class="script" style="font-size: 36px; text-align: center;">Eres el mejor regalo</h2>
+          <div class="photo-slot gold-frame" onclick="pickImage(this)">
+            <img class="slot-img" src="foto-pag12.jpg" alt="Página 12" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="cam-icon">&#128247;</span>
+            <span class="slot-label">foto-pag12.jpg</span>
+          </div>
+          <p style="text-align: center; margin-bottom: 10px;">
+            <span class="script" style="font-size: 26px;">Puedo quedarme contigo?</span>
+            <span style="font-size: 9px; letter-spacing: 1px; margin-left: 4px;">SIEMPRE</span>
+          </p>
+          <div class="page-num">12</div>
+        </section>
+
+        <section class="page right bg-brown">
+          <h2 class="script" style="font-size: 34px; text-align: center;">Reclama lo que necesites</h2>
+          <p style="font-size: 9.5px; text-align: center; opacity: 0.85;">Toca cualquier cupón para canjearlo</p>
+          <div class="coupons-grid">
+            <div class="coupon c-cream" onclick="this.classList.toggle('redeemed')">UN ABRAZO LARGO</div>
+            <div class="coupon c-pink" onclick="this.classList.toggle('redeemed')">INFINITOS BESITOS</div>
+            <div class="coupon c-mint" onclick="this.classList.toggle('redeemed')">DORMIR</div>
+            <div class="coupon c-mint" onclick="this.classList.toggle('redeemed')">COSQUILLAS</div>
+            <div class="coupon c-cream" onclick="this.classList.toggle('redeemed')">CITA IR AL CINE</div>
+            <div class="coupon c-pink" onclick="this.classList.toggle('redeemed')">PLÁTICA EN LA MADRUGADA</div>
+            <div class="coupon c-pink" onclick="this.classList.toggle('redeemed')">APAPACHOS INFINITOS</div>
+            <div class="coupon c-mint" onclick="this.classList.toggle('redeemed')">CUMPLIR UN DESEO</div>
+            <div class="coupon c-cream" onclick="this.classList.toggle('redeemed')">COMER</div>
+          </div>
+          <div style="text-align: center; color: #e03c4a; font-size: 20px; margin-bottom: 8px;">&#10084;</div>
+          <div class="page-num">13</div>
+        </section>
+      </div>
+
+      <!-- Hoja 8: Págs. 14 - 15 (Spotify con archivos VID-...mp3 reales) -->
+      <div class="spread two-page" data-label="Págs. 14 – 15">
+        <section class="page left bg-cream">
+          <h2 class="script" style="color: var(--red-main); font-size: 38px; text-align: center;">Eres mi presente</h2>
+          <div class="photo-slot" style="flex: 1; border-radius: 14px; margin: 12px 0 18px;" onclick="pickImage(this)">
+            <img class="slot-img" src="foto-pag14.jpg" alt="Página 14" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="cam-icon">&#128247;</span>
+            <span class="slot-label">foto-pag14.jpg</span>
+          </div>
+          <div class="page-num">14</div>
+        </section>
+
+        <section class="page right bg-cream">
+          <h2 class="script" style="color: var(--red-main); font-size: 32px; text-align: center; margin-top: 2px;">Canciones que nos definen</h2>
+          <p style="text-align: center; font-size: 8.5px; letter-spacing: 1.2px; color: #7a6a64; margin: 2px 0 4px;">NUESTRA PLAYLIST</p>
+
+          <div class="spotify-list">
+            <div class="spotify-track" data-audio="audio-1">
+              <audio id="audio-1" src="VID-20261225-WA0003.mp3" preload="metadata"></audio>
+              <button class="sp-play-btn" onclick="toggleAudio('audio-1', this)">&#9654;</button>
+              <div class="sp-info">
+                <div class="sp-title-row">
+                  <span class="sp-title">distan lover</span>
+                  <span class="sp-time" id="time-audio-1">0:00</span>
+                </div>
+                <input type="range" class="sp-progress" id="prog-audio-1" min="0" max="100" value="0" oninput="seekAudio('audio-1', this.value)">
+                <span class="sp-file">VID-20261225-WA0003.mp3</span>
+              </div>
+            </div>
+
+            <div class="spotify-track" data-audio="audio-2">
+              <audio id="audio-2" src="VID-20261225-WA0063.mp3" preload="metadata"></audio>
+              <button class="sp-play-btn" onclick="toggleAudio('audio-2', this)">&#9654;</button>
+              <div class="sp-info">
+                <div class="sp-title-row">
+                  <span class="sp-title">neo roneo</span>
+                  <span class="sp-time" id="time-audio-2">0:00</span>
+                </div>
+                <input type="range" class="sp-progress" id="prog-audio-2" min="0" max="100" value="0" oninput="seekAudio('audio-2', this.value)">
+                <span class="sp-file">VID-20261225-WA0063.mp3</span>
+              </div>
+            </div>
+
+            <div class="spotify-track" data-audio="audio-3">
+              <audio id="audio-3" src="VID-20261225-WA0066.mp3" preload="metadata"></audio>
+              <button class="sp-play-btn" onclick="toggleAudio('audio-3', this)">&#9654;</button>
+              <div class="sp-info">
+                <div class="sp-title-row">
+                  <span class="sp-title">recuerda marca mp</span>
+                  <span class="sp-time" id="time-audio-3">0:00</span>
+                </div>
+                <input type="range" class="sp-progress" id="prog-audio-3" min="0" max="100" value="0" oninput="seekAudio('audio-3', this.value)">
+                <span class="sp-file">VID-20261225-WA0066.mp3</span>
+              </div>
+            </div>
+
+            <div class="spotify-track" data-audio="audio-4">
+              <audio id="audio-4" src="VID-20261225-WA0065.mp3" preload="metadata"></audio>
+              <button class="sp-play-btn" onclick="toggleAudio('audio-4', this)">&#9654;</button>
+              <div class="sp-info">
+                <div class="sp-title-row">
+                  <span class="sp-title">stand by me</span>
+                  <span class="sp-time" id="time-audio-4">0:00</span>
+                </div>
+                <input type="range" class="sp-progress" id="prog-audio-4" min="0" max="100" value="0" oninput="seekAudio('audio-4', this.value)">
+                <span class="sp-file">VID-20261225-WA0065.mp3</span>
+              </div>
+            </div>
+
+            <div class="spotify-track" data-audio="audio-5">
+              <audio id="audio-5" src="VID-20261225-WA0064.mp3" preload="metadata"></audio>
+              <button class="sp-play-btn" onclick="toggleAudio('audio-5', this)">&#9654;</button>
+              <div class="sp-info">
+                <div class="sp-title-row">
+                  <span class="sp-title">ho baby baby</span>
+                  <span class="sp-time" id="time-audio-5">0:00</span>
+                </div>
+                <input type="range" class="sp-progress" id="prog-audio-5" min="0" max="100" value="0" oninput="seekAudio('audio-5', this.value)">
+                <span class="sp-file">VID-20261225-WA0064.mp3</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="vinyl-row">
+            <div class="vinyl" id="vinylDisc"><div class="vinyl-center"></div></div>
+            <div class="photo-slot" style="width: 96px; height: 96px; border-radius: 12px;" onclick="pickImage(this)">
+              <img class="slot-img" src="6_20261225_211652_00..." alt="Página 15" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="slot-label">6_20261225_211652_00...</span>
+            </div>
+          </div>
+          <div class="page-num">15</div>
+        </section>
+      </div>
+
+      <!-- Hoja 9: Págs. 16 - 17 -->
+      <div class="spread two-page" data-label="Págs. 16 – 17">
+        <section class="page left bg-cream">
+          <div style="margin: auto 0;">
+            <h2 class="script" style="color: var(--red-main); font-size: 40px; text-align: center;">Deseos de Navidad</h2>
+            <p style="font-size: 9.5px; letter-spacing: 1.5px; color: #6c5b55; text-align: center; margin-top: 2px;">PARA MI</p>
+            <p class="script" style="color: var(--red-dark); font-size: 38px; text-align: center; margin-bottom: 16px;">Amor</p>
+            <div class="wish-pill">&#8226; mucho amor y salud</div>
+            <div class="wish-pill">&#8226; deseo mucho éxito</div>
+            <div class="wish-pill">&#8226; más motivos para sonreír</div>
+            <div class="wish-pill">&#8226; buena energía en la relación</div>
+          </div>
+          <div class="page-num">16</div>
+        </section>
+
+        <section class="page right bg-cream">
+          <div class="grid-6">
+            <div class="photo-slot" onclick="pickImage(this)">
+              <img class="slot-img" src="4_20261225_211651_00..." alt="Página 17 - 1" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="cam-icon">&#128247;</span><span class="slot-label">4_20261225_211651_00...</span>
+            </div>
+            <div class="photo-slot" onclick="pickImage(this)">
+              <img class="slot-img" src="Foto-7.pdf_20261225_21..." alt="Página 17 - 2" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="cam-icon">&#128247;</span><span class="slot-label">Foto-7.pdf_20261225_21...</span>
+            </div>
+            <div class="photo-slot" onclick="pickImage(this)">
+              <img class="slot-img" src="Foto-7.pdf_20261225_21..." alt="Página 17 - 3" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="cam-icon">&#128247;</span><span class="slot-label">Foto-7.pdf_20261225_21...</span>
+            </div>
+            <div class="photo-slot" onclick="pickImage(this)">
+              <img class="slot-img" src="1_20261225_211651_00..." alt="Página 17 - 4" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="cam-icon">&#128247;</span><span class="slot-label">1_20261225_211651_00...</span>
+            </div>
+            <div class="photo-slot" onclick="pickImage(this)">
+              <img class="slot-img" src="1_20261225_211651_00..." alt="Página 17 - 5" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="cam-icon">&#128247;</span><span class="slot-label">1_20261225_211651_00...</span>
+            </div>
+            <div class="photo-slot" onclick="pickImage(this)">
+              <img class="slot-img" src="4_20261225_211651_00..." alt="Página 17 - 6" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="cam-icon">&#128247;</span><span class="slot-label">4_20261225_211651_00...</span>
+            </div>
+          </div>
+          <p class="serif" style="font-style: italic; font-size: 10px; text-align: center; color: #5b4b45; margin-bottom: 12px; line-height: 1.5;">
+            Este año me dio risas amor paciencia y momentos que me hicieron enamorarme mucho más de ti, sin importar lo q venga juntos siempre podemos te amo
+          </p>
+          <div class="page-num">17</div>
+        </section>
+      </div>
+
+      <!-- Hoja 10: Págs. 18 - 19 (Con audio debajo del moño y arriba del texto) -->
+      <div class="spread two-page" data-label="Págs. 18 – 19">
+        <section class="page left bg-cream">
+          <div style="margin: auto; text-align: center; padding: 0 6px; width: 100%;">
+            <div style="display:flex; justify-content:center; margin-bottom: 6px;">
+              <div class="bow"><div class="bow-knot"></div></div>
+            </div>
+
+            <!-- Reproductor de audio Página 18 -->
+            <div class="voice-player">
+              <audio id="audio-pag18" src="audio-pag18.mp3" preload="metadata"></audio>
+              <button class="voice-play-btn" onclick="toggleAudio('audio-pag18', this)">&#9654;</button>
+              <div class="voice-info">
+                <div class="voice-top">
+                  <span>audio-pag18.mp3</span>
+                  <span id="time-audio-pag18">0:00</span>
+                </div>
+                <input type="range" class="voice-progress" id="prog-audio-pag18" min="0" max="100" value="0" oninput="seekAudio('audio-pag18', this.value)">
+              </div>
+            </div>
+
+            <p class="serif" style="font-style: italic; font-size: 9.4px; line-height: 1.48; color: #4a3535;">
+              Te elijo con los ojos abiertos, sabiendo que amar no siempre es fácil. Te elijo en tus luces y en tus sombras, en tus días de calma y en tus días de caos. Te elijo no porque te necesite, sino porque contigo la vida se siente más bonita. No busco perfección, busco presencia te escojo en lo simple: en el café compartido, en las risas sin motivo, en los silencios que no incomodan.<br><br>
+              Te escojo incluso cuando dudo, incluso cuando la vida se complica, porque el amor real no se trata de sentir siempre lo mismo, sino de elegir quedarse incluso cuando cuesta. Y si la vida me diera mil opciones, igual te escogería a ti, una y otra vez, con todo lo que eso implica.
+            </p>
+          </div>
+          <div class="page-num">18</div>
+        </section>
+
+        <section class="page right bg-tri-stripes">
+          <div style="background: #fffdfb; padding: 12px 10px; border-radius: 10px; margin-top: 28px; text-align: center; box-shadow: 0 8px 18px rgba(0,0,0,0.25);">
+            <p class="serif" style="font-style: italic; font-size: 10px; color: #4a3535; line-height: 1.45;">
+              Solía tener miedo de desbordarme de amor, tal vez porque pensaba que no habría nadie que lo valorara. Pero cuando te conocí , entendí que no había otra forma de amarte más que así:
+            </p>
+            <p class="script" style="font-size: 26px; color: var(--red-dark); margin-top: 2px;">Desbordándome</p>
+          </div>
+          <div class="photo-slot gold-circle" onclick="pickImage(this)">
+            <img class="slot-img" src="Foto-9.pdf_20261225_21..." alt="Página 19" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="slot-label">Foto-9.pdf_20261225_21...</span>
+          </div>
+          <div class="page-num">19</div>
+        </section>
+      </div>
+
+      <!-- Hoja 11: Págs. 20 - 21 -->
+      <div class="spread two-page" data-label="Págs. 20 – 21">
+        <section class="page left bg-burgundy">
+          <div style="text-align:center; font-size: 24px; color: var(--gold-light); margin-bottom: 8px;">&#9733;</div>
+          <div class="tree-row">
+            <div class="polaroid"><div class="photo-slot" onclick="pickImage(this)">
+              <img class="slot-img" src="5_20261225_211651_00..." alt="Árbol 1" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="slot-label">5_20261225_211651_00...</span>
+            </div></div>
+          </div>
+          <div class="tree-row">
+            <div class="polaroid"><div class="photo-slot" onclick="pickImage(this)">
+              <img class="slot-img" src="6_20261225_211652_00..." alt="Árbol 2" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="slot-label">6_20261225_211652_00...</span>
+            </div></div>
+            <div class="polaroid"><div class="photo-slot" onclick="pickImage(this)">
+              <img class="slot-img" src="3_20261225_211651_00..." alt="Árbol 3" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="slot-label">3_20261225_211651_00...</span>
+            </div></div>
+          </div>
+          <div class="tree-row">
+            <div class="polaroid"><div class="photo-slot" onclick="pickImage(this)">
+              <img class="slot-img" src="Foto-11.pdf_20261225_2..." alt="Árbol 4" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="slot-label">Foto-11.pdf_20261225_2...</span>
+            </div></div>
+            <div class="polaroid"><div class="photo-slot" onclick="pickImage(this)">
+              <img class="slot-img" src="Foto-4.pdf_20261225_21..." alt="Árbol 5" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="slot-label">Foto-4.pdf_20261225_21...</span>
+            </div></div>
+            <div class="polaroid"><div class="photo-slot" onclick="pickImage(this)">
+              <img class="slot-img" src="5_20261225_211651_00..." alt="Árbol 6" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="slot-label">5_20261225_211651_00...</span>
+            </div></div>
+          </div>
+          <div class="tree-row">
+            <div class="polaroid"><div class="photo-slot" onclick="pickImage(this)">
+              <img class="slot-img" src="5_20261225_211651_00..." alt="Árbol 7" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="slot-label">5_20261225_211651_00...</span>
+            </div></div>
+            <div class="polaroid"><div class="photo-slot" onclick="pickImage(this)">
+              <img class="slot-img" src="Foto-11.pdf_20261225_2..." alt="Árbol 8" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="slot-label">Foto-11.pdf_20261225_2...</span>
+            </div></div>
+            <div class="polaroid"><div class="photo-slot" onclick="pickImage(this)">
+              <img class="slot-img" src="Foto-11.pdf_20261225_2..." alt="Árbol 9" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="slot-label">Foto-11.pdf_20261225_2...</span>
+            </div></div>
+            <div class="polaroid"><div class="photo-slot" onclick="pickImage(this)">
+              <img class="slot-img" src="Foto-6.pdf_20261225_21..." alt="Árbol 10" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+            <span class="slot-label">Foto-6.pdf_20261225_21...</span>
+            </div></div>
+          </div>
+          <div class="page-num">20</div>
+        </section>
+
+        <section class="page right bg-brown">
+          <div class="gold-quote-box">
+            <p class="serif" style="font-size: 8.6px; line-height: 1.42;">
+              Tenerte a ti es tenerlo todo siempre te elegiré en mil vidas, en mil mundos, en cualquier universo, sin importar el lugar o el tiempo siempre te escogeré, amo todo de ti incluso cuando nos quedamos siempre dormidos es un sentimiento tan lindo y especial para mí saber que soy un lugar seguro para ti cerca o lejos solo tú tienes mi corazón, mis pensamientos y todo mi amor yo siempre te amare para mí no ay nadie mejor q tú, eres el amor de mi vida sabes q nunca te voy a dejar porque eres muy especial para mí espero que este regalito te guste mucho porque lo hice con mucho amor y cariño para ti
+            </p>
+            <p style="font-size: 9px; letter-spacing: 1.5px; margin-top: 8px; color: var(--gold-light); font-weight: 700;">
+              TE AMO ALEJANDRO
+            </p>
+          </div>
+          <div class="page-num">21</div>
+        </section>
+      </div>
+
+      <!-- Hoja 12: Contraportada -->
+      <div class="spread single-page" data-label="Contraportada">
+        <section class="page bg-red-stripes">
+          <span class="star" style="top: 24%; left: 26%;">&#9733;</span>
+          <span class="star" style="top: 32%; right: 20%;">&#9733;</span>
+          <span class="star" style="bottom: 24%; left: 32%;">&#9733;</span>
+          <span class="star" style="bottom: 18%; right: 26%;">&#9733;</span>
+          <div class="ribbon-h">
+            <div class="bow" style="transform: scale(1.6);"><div class="bow-knot"></div></div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Barra de navegación inferior -->
+  <div class="nav-bar">
+    <button class="nav-btn btn-prev" onclick="changeSpread(-1)">Anterior</button>
+    <div class="page-indicator" id="indicator">Portada</div>
+    <button class="nav-btn btn-next" onclick="changeSpread(1)">Siguiente</button>
+  </div>
+
+  <input type="file" id="fileInput" accept="image/*" style="display:none;" />
+
+  <script>
+    const spreads = Array.from(document.querySelectorAll('.spread'));
+    const indicator = document.getElementById('indicator');
+    const fileInput = document.getElementById('fileInput');
+    const viewport = document.getElementById('viewport');
+    const zoomStage = document.getElementById('zoomStage');
+    const vinylDisc = document.getElementById('vinylDisc');
+
+    let current = 0;
+    let activeSlot = null;
+    let scale = 1;
+    let startDist = 0;
+    let startScale = 1;
+
+    function updateView() {
+      spreads.forEach((s, i) => s.classList.toggle('active', i === current));
+      indicator.textContent = spreads[current].dataset.label;
+      viewport.scrollTo({
+        left: Math.max(0, (zoomStage.scrollWidth - viewport.clientWidth) / 2),
+        behavior: 'smooth'
+      });
+    }
+
+    function applyZoom(newScale) {
+      scale = Math.min(2.2, Math.max(0.75, newScale));
+      zoomStage.style.transform = `scale(${scale})`;
+    }
+
+    function resetZoom() {
+      applyZoom(1);
+      viewport.scrollTo({
+        left: Math.max(0, (zoomStage.scrollWidth - viewport.clientWidth) / 2),
+        behavior: 'smooth'
+      });
+    }
+
+    function changeSpread(step) {
+      const next = current + step;
+      if (next >= 0 && next < spreads.length) {
+        current = next;
+        updateView();
+      }
+    }
+
+    function toggleCheck(e, li) {
+      const cb = li.querySelector('input');
+      if (e.target !== cb) cb.checked = !cb.checked;
+      li.classList.toggle('done', cb.checked);
+    }
+
+    function pickImage(el) {
+      activeSlot = el;
+      fileInput.click();
+    }
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file || !activeSlot) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        let img = activeSlot.querySelector('img.slot-img');
+        if (!img) {
+          img = document.createElement('img');
+          img.className = 'slot-img';
+          activeSlot.prepend(img);
+        }
+        img.src = ev.target.result;
+        img.style.display = 'block';
+        activeSlot.classList.add('has-image');
+      };
+      reader.readAsDataURL(file);
+      fileInput.value = '';
+    });
+
+    // Control de audios (Página 15 Spotify y Página 18 voz)
+    function formatTime(sec) {
+      if (isNaN(sec) || !isFinite(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function stopAllOtherAudios(exceptId) {
+      document.querySelectorAll('audio').forEach((a) => {
+        if (a.id !== exceptId && !a.paused) {
+          a.pause();
+          const btn = document.querySelector(`[onclick*="'${a.id}'"]`);
+          if (btn && btn.tagName === 'BUTTON') btn.innerHTML = '&#9654;';
+        }
+      });
+    }
+
+    function updateVinylSpin() {
+      const anySpotifyPlaying = ['audio-1', 'audio-2', 'audio-3', 'audio-4', 'audio-5'].some((id) => {
+        const a = document.getElementById(id);
+        return a && !a.paused;
+      });
+      if (vinylDisc) vinylDisc.classList.toggle('spinning', anySpotifyPlaying);
+    }
+
+    function toggleAudio(id, btn) {
+      const audio = document.getElementById(id);
+      if (!audio) return;
+      if (audio.paused) {
+        stopAllOtherAudios(id);
+        audio.play().then(() => {
+          btn.innerHTML = '&#10074;&#10074;';
+          updateVinylSpin();
+        }).catch(() => {
+          alert(`No se encontró el archivo "${audio.getAttribute('src')}". Asegúrate de subirlo a GitHub con ese mismo nombre.`);
+        });
+      } else {
+        audio.pause();
+        btn.innerHTML = '&#9654;';
+        updateVinylSpin();
+      }
+    }
+
+    function seekAudio(id, percent) {
+      const audio = document.getElementById(id);
+      if (audio && audio.duration) {
+        audio.currentTime = (percent / 100) * audio.duration;
+      }
+    }
+
+    document.querySelectorAll('audio').forEach((audio) => {
+      audio.addEventListener('timeupdate', () => {
+        const prog = document.getElementById(`prog-${audio.id}`);
+        const timeEl = document.getElementById(`time-${audio.id}`);
+        if (prog && audio.duration) {
+          prog.value = (audio.currentTime / audio.duration) * 100;
+        }
+        if (timeEl) {
+          timeEl.textContent = formatTime(audio.currentTime);
+        }
+      });
+      audio.addEventListener('ended', () => {
+        const btn = document.querySelector(`button[onclick*="'${audio.id}'"]`);
+        if (btn) btn.innerHTML = '&#9654;';
+        const prog = document.getElementById(`prog-${audio.id}`);
+        if (prog) prog.value = 0;
+        updateVinylSpin();
+      });
+    });
+
+    // Zoom con pellizco sin cambiar de página al deslizar
+    viewport.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        startDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        startScale = scale;
+      }
+    }, { passive: true });
+
+    viewport.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2) {
+        const dist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        if (startDist > 0) {
+          applyZoom(startScale * (dist / startDist));
+        }
+      }
+    }, { passive: true });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changeSpread(1);
+      if (e.key === 'ArrowLeft') changeSpread(-1);
+      if (e.key === '+' || e.key === '=') applyZoom(scale + 0.15);
+      if (e.key === '-') applyZoom(scale - 0.15);
+    });
+
+    window.addEventListener('load', () => {
+      setTimeout(resetZoom, 50);
+    });
+  </script>
+</body>
+</html>
